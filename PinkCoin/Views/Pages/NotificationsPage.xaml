@@ -1,0 +1,61 @@
+<Page x:Class="PinkCoin.Views.Pages.NotificationsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#FFF0F5">
+    <Grid Margin="24,16,24,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title Row -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="{DynamicResource Not_Title}" FontFamily="Comfortaa" FontSize="22"
+                       FontWeight="Bold" Foreground="#C06090" VerticalAlignment="Center"/>
+            <Button Content="{DynamicResource Not_MarkAllRead}"
+                    HorizontalAlignment="Right" Click="MarkAllRead_Click">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                        <Setter Property="Background" Value="#FFDCE8"/>
+                        <Setter Property="Foreground" Value="#C06090"/>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </Grid>
+
+        <!-- Notification cards -->
+        <Border Grid.Row="1" CornerRadius="18" Background="White" Padding="24">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="NotifList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border CornerRadius="12" Background="{Binding CardBg}" Padding="16"
+                                    Margin="0,0,0,12" Height="72">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="52"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <!-- Icon -->
+                                    <Border Grid.Column="0" Width="36" Height="36" CornerRadius="18"
+                                            Background="{Binding IconBg}" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Icon}" FontSize="16"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <!-- Text -->
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Message}" FontSize="13"
+                                                   FontWeight="{Binding FontW}" Foreground="#7A3060"
+                                                   TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding DateStr}" FontSize="11" Foreground="#D8A0C0"
+                                                   Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

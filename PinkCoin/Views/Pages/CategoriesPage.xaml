@@ -1,0 +1,102 @@
+<Page x:Class="PinkCoin.Views.Pages.CategoriesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#FFF0F5">
+    <Grid Margin="24,16,24,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title Row -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="{DynamicResource Cat_Title}" FontFamily="Comfortaa" FontSize="22"
+                       FontWeight="Bold" Foreground="#C06090" VerticalAlignment="Center"/>
+            <Button Content="{DynamicResource Cat_NewCategory}"
+                    Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right"
+                    Click="AddCategory_Click"/>
+        </Grid>
+
+        <!-- Two Columns -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Expense Column -->
+            <Border Grid.Column="0" CornerRadius="18" Background="White" Padding="20">
+                <StackPanel>
+                    <!-- Title row -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Border Width="12" Height="12" CornerRadius="6" Background="#E882B4" Margin="0,0,8,0"
+                                VerticalAlignment="Center"/>
+                        <TextBlock Text="{DynamicResource Cat_Expenses}" FontFamily="Comfortaa" FontSize="15" FontWeight="Bold"
+                                   Foreground="#C06090" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ExpenseSumText" Text="" FontSize="11" Foreground="#D8A0C0"
+                                   Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <ItemsControl x:Name="ExpenseList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Height="52" Background="{Binding RowBg}" Margin="0,0,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="48"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Width="36" Height="36" CornerRadius="18"
+                                            Background="{Binding IconBg}" Margin="4,0,0,0">
+                                        <TextBlock Text="{Binding Icon}" FontSize="16"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="#7A3060" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding TotalStr}" FontSize="13" FontWeight="Bold"
+                                               Foreground="#E882B4" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Income Column -->
+            <Border Grid.Column="2" CornerRadius="18" Background="White" Padding="20">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Border Width="12" Height="12" CornerRadius="6" Background="#4CAF50" Margin="0,0,8,0"
+                                VerticalAlignment="Center"/>
+                        <TextBlock Text="{DynamicResource Cat_Income}" FontFamily="Comfortaa" FontSize="15" FontWeight="Bold"
+                                   Foreground="#C06090" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="IncomeSumText" Text="" FontSize="11" Foreground="#D8A0C0"
+                                   Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <ItemsControl x:Name="IncomeList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Height="52" Background="{Binding RowBg}" Margin="0,0,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="48"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Width="36" Height="36" CornerRadius="18"
+                                            Background="{Binding IconBg}" Margin="4,0,0,0">
+                                        <TextBlock Text="{Binding Icon}" FontSize="16"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="#7A3060" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding TotalStr}" FontSize="13" FontWeight="Bold"
+                                               Foreground="#4CAF50" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

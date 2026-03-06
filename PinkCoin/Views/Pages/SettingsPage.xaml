@@ -1,0 +1,128 @@
+<Page x:Class="PinkCoin.Views.Pages.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#FFF0F5">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,16,24,16">
+            <!-- Title -->
+            <TextBlock Text="{DynamicResource Set_Title}" FontFamily="Comfortaa" FontSize="20"
+                       FontWeight="Bold" Foreground="#C06090" Margin="0,0,0,16"/>
+
+            <!-- Profile + Security row -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Profile Card -->
+                <Border Grid.Column="0" CornerRadius="18" Background="White" Padding="20" MinHeight="320">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Set_Profile}" FontFamily="Comfortaa" FontSize="16"
+                                   FontWeight="Bold" Foreground="#C06090" Margin="0,0,0,12"/>
+
+                        <!-- Avatar -->
+                        <Border Width="60" Height="60" CornerRadius="30" Background="#FFDCE8"
+                                HorizontalAlignment="Left" Margin="0,0,0,12">
+                            <TextBlock Text="👤" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <!-- Username -->
+                        <TextBlock Text="{DynamicResource Set_Username}" FontSize="11" Foreground="#C090B0" Margin="0,0,0,4"/>
+                        <TextBox x:Name="UsernameBox" FontSize="13" Padding="14,8"
+                                 Background="#FFF0F5" BorderThickness="0" Margin="0,0,0,12"/>
+
+                        <!-- Email -->
+                        <TextBlock Text="{DynamicResource Set_Email}" FontSize="11" Foreground="#C090B0" Margin="0,0,0,4"/>
+                        <TextBox x:Name="EmailBox" FontSize="13" Padding="14,8"
+                                 Background="#FFF0F5" BorderThickness="0" Margin="0,0,0,12"/>
+
+                        <Button Content="{DynamicResource Set_SaveProfile}" Style="{StaticResource PrimaryButton}"
+                                HorizontalAlignment="Left" Click="SaveProfile_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Security Card -->
+                <Border Grid.Column="2" CornerRadius="18" Background="White" Padding="20" MinHeight="320">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Set_Security}" FontFamily="Comfortaa" FontSize="16"
+                                   FontWeight="Bold" Foreground="#C06090" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="{DynamicResource Set_CurrentPassword}" FontSize="11" Foreground="#C090B0" Margin="0,0,0,4"/>
+                        <PasswordBox x:Name="CurrentPasswordBox" FontSize="13" Padding="14,8"
+                                     Background="#FFF0F5" BorderThickness="0" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="{DynamicResource Set_NewPassword}" FontSize="11" Foreground="#C090B0" Margin="0,0,0,4"/>
+                        <PasswordBox x:Name="NewPasswordBox" FontSize="13" Padding="14,8"
+                                     Background="#FFF0F5" BorderThickness="0" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="{DynamicResource Set_ConfirmPassword}" FontSize="11" Foreground="#C090B0" Margin="0,0,0,4"/>
+                        <PasswordBox x:Name="ConfirmPasswordBox" FontSize="13" Padding="14,8"
+                                     Background="#FFF0F5" BorderThickness="0" Margin="0,0,0,12"/>
+
+                        <Button Content="{DynamicResource Set_ChangePassword}" HorizontalAlignment="Left"
+                                Click="ChangePassword_Click">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                                    <Setter Property="Background" Value="#FFB3C6"/>
+                                    <Setter Property="Foreground" Value="#7A3060"/>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Preferences Card -->
+            <Border CornerRadius="18" Background="White" Padding="20" Margin="0,0,0,16" MinHeight="185">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Set_Preferences}" FontFamily="Comfortaa" FontSize="16"
+                               FontWeight="Bold" Foreground="#C06090" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="{DynamicResource Set_DefaultCurrency}" FontSize="11" Foreground="#C090B0" Margin="0,0,0,8"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <Border x:Name="ChipRub" CornerRadius="20" Background="#E882B4" Padding="16,7"
+                                Cursor="Hand" Margin="0,0,8,0" MouseLeftButtonUp="CurrencyChip_Click" Tag="RUB">
+                            <TextBlock Text="RUB" FontSize="12" FontWeight="Bold" Foreground="White"/>
+                        </Border>
+                        <Border x:Name="ChipUsd" CornerRadius="20" Background="#FFF0F5" Padding="16,7"
+                                Cursor="Hand" Margin="0,0,8,0" MouseLeftButtonUp="CurrencyChip_Click" Tag="USD">
+                            <TextBlock Text="USD" FontSize="12" FontWeight="Bold" Foreground="#C06090"/>
+                        </Border>
+                        <Border x:Name="ChipEur" CornerRadius="20" Background="#FFF0F5" Padding="16,7"
+                                Cursor="Hand" MouseLeftButtonUp="CurrencyChip_Click" Tag="EUR">
+                            <TextBlock Text="EUR" FontSize="12" FontWeight="Bold" Foreground="#C06090"/>
+                        </Border>
+                    </StackPanel>
+
+                    <TextBlock Text="{DynamicResource Set_Language}" FontSize="11" Foreground="#C090B0" Margin="0,0,0,8"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Border x:Name="ChipRu" CornerRadius="20" Background="#E882B4" Padding="16,7"
+                                Cursor="Hand" Margin="0,0,8,0" MouseLeftButtonUp="LangChip_Click" Tag="ru">
+                            <TextBlock Text="RU" FontSize="12" FontWeight="Bold" Foreground="White"/>
+                        </Border>
+                        <Border x:Name="ChipEn" CornerRadius="20" Background="#FFF0F5" Padding="16,7"
+                                Cursor="Hand" MouseLeftButtonUp="LangChip_Click" Tag="en">
+                            <TextBlock Text="EN" FontSize="12" FontWeight="Bold" Foreground="#C06090"/>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Danger Zone -->
+            <Border CornerRadius="14" Background="#FFF5F8" Padding="20,0" Height="72">
+                <Grid VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource Set_DeleteWarning}"
+                               FontSize="12" Foreground="#C06090" VerticalAlignment="Center"/>
+                    <Button Content="{DynamicResource Set_DeleteAccount}" HorizontalAlignment="Right"
+                            Click="DeleteAccount_Click">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource DangerButton}"/>
+                        </Button.Style>
+                    </Button>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

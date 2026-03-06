@@ -1,0 +1,47 @@
+<Window x:Class="PinkCoin.Views.Dialogs.AddCategoryDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Новая категория" SizeToContent="Height" Width="400"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="#FFF0F5">
+    <Grid Margin="24">
+        <StackPanel>
+            <TextBlock Text="{DynamicResource Dlg_NewCategory}" FontFamily="Comfortaa" FontSize="20"
+                       FontWeight="Bold" Foreground="#C06090" Margin="0,0,0,20"/>
+
+            <!-- Name -->
+            <TextBlock Text="{DynamicResource Dlg_Name}" FontSize="12" Foreground="#7A3060" Margin="0,0,0,6"/>
+            <TextBox x:Name="NameBox" FontSize="14" Padding="10,8"
+                     Background="#FFFFFF" BorderBrush="#FFDCE8" BorderThickness="1"
+                     Margin="0,0,0,14"/>
+
+            <!-- Type -->
+            <TextBlock Text="{DynamicResource Rec_Type}" FontSize="12" Foreground="#7A3060" Margin="0,0,0,6"/>
+            <ComboBox x:Name="TypeCombo" FontSize="14" Padding="10,8"
+                      SelectedIndex="0" Margin="0,0,0,14">
+                <ComboBoxItem Content="{DynamicResource Dlg_Expense}" Tag="expense"/>
+                <ComboBoxItem Content="{DynamicResource Dlg_Income}" Tag="income"/>
+            </ComboBox>
+
+            <!-- Icon -->
+            <TextBlock Text="{DynamicResource Dlg_IconEmoji}" FontSize="12" Foreground="#7A3060" Margin="0,0,0,6"/>
+            <TextBox x:Name="IconBox" FontSize="14" Padding="10,8" Text="📦"
+                     Background="#FFFFFF" BorderBrush="#FFDCE8" BorderThickness="1"
+                     Margin="0,0,0,14"/>
+
+            <!-- Color -->
+            <TextBlock Text="{DynamicResource Dlg_ColorHex}" FontSize="12" Foreground="#7A3060" Margin="0,0,0,6"/>
+            <TextBox x:Name="ColorBox" FontSize="14" Padding="10,8" Text="#FFDCE8"
+                     Background="#FFFFFF" BorderBrush="#FFDCE8" BorderThickness="1"
+                     Margin="0,0,0,20"/>
+
+            <!-- Buttons -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="{DynamicResource Dlg_Cancel}" Style="{StaticResource SecondaryButton}"
+                        Margin="0,0,10,0" Click="Cancel_Click"/>
+                <Button Content="{DynamicResource Dlg_Create}" Style="{StaticResource PrimaryButton}"
+                        Click="Create_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
